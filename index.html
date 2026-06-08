@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nexora — Ethiopia's Premium Rewards & Partner Network</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+</head>
+<body>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- ── SPLASH SCREEN ── -->
+  <div id="screen-splash" class="screen">
+    <div class="splash-orb-1"></div>
+    <div class="splash-orb-2"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img src="assets/logo.jpg" alt="Nexora Logo" class="splash-logo-img">
+      </div>
+      <h1 class="splash-app-name">NEXORA</h1>
+      <p class="splash-tagline">Earn ETB Daily</p>
+      <div class="splash-loading">
+        <div class="splash-loading-track">
+          <div class="splash-loading-fill"></div>
+        </div>
+        <div class="splash-dots">
+          <div class="splash-dot"></div>
+          <div class="splash-dot"></div>
+          <div class="splash-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOGIN SCREEN ── -->
+  <div id="screen-login" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-header">
+        <div class="header-logo">
+          <img src="assets/logo.jpg" alt="Nexora" class="header-logo-img">
+          <span class="header-logo-name">NEXORA</span>
+        </div>
+        <div class="lang-btns">
+          <button class="lang-btn active">EN</button>
+          <button class="lang-btn">AM</button>
+        </div>
+      </div>
+
+      <div class="auth-card glass">
+        <h2 class="auth-title">WELCOME BACK</h2>
+        <p class="auth-subtitle">Login to access your dashboard</p>
+        
+        <div id="login-error" class="auth-error"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-phone">Phone Number</label>
+          <div class="phone-wrapper">
+            <span class="phone-prefix">+251</span>
+            <input type="tel" id="login-phone" placeholder="912345678" maxlength="9">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••">
+        </div>
+
+        <button id="btn-login" class="btn btn-primary btn-full">LOGIN</button>
+        
+        <div class="auth-divider">OR</div>
+        
+        <div class="auth-switch">
+          Don't have an account? <a href="#" id="show-register">Register here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REGISTER SCREEN ── -->
+  <div id="screen-register" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-header">
+        <div class="header-logo">
+          <img src="assets/logo.jpg" alt="Nexora" class="header-logo-img">
+          <span class="header-logo-name">NEXORA</span>
+        </div>
+        <div class="lang-btns">
+          <button class="lang-btn active">EN</button>
+          <button class="lang-btn">AM</button>
+        </div>
+      </div>
+
+      <div class="auth-card glass">
+        <h2 class="auth-title">CREATE ACCOUNT</h2>
+        <p class="auth-subtitle">Join Nexora and start earning today</p>
+        
+        <div id="reg-error" class="auth-error"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-phone">Phone Number</label>
+          <div class="phone-wrapper">
+            <span class="phone-prefix">+251</span>
+            <input type="tel" id="reg-phone" placeholder="912345678" maxlength="9">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Min 8 characters">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-confirm">Confirm Password</label>
+          <input type="password" id="reg-confirm" class="form-input" placeholder="Repeat password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-bank-type">Withdrawal Bank</label>
+          <select id="reg-bank-type" class="form-select">
+            <option value="cbe">Commercial Bank of Ethiopia (CBE)</option>
+            <option value="abyssinia">Bank of Abyssinia</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-bank-account">Bank Account Number</label>
+          <input type="text" id="reg-bank-account" class="form-input" placeholder="Enter bank account number">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-referral">Referral Code (Optional)</label>
+          <input type="text" id="reg-referral" class="form-input" placeholder="NIX-XXXX" style="text-transform: uppercase;">
+        </div>
+
+        <button id="btn-register" class="btn btn-primary btn-full">REGISTER</button>
+        
+        <div class="auth-divider">OR</div>
+        
+        <div class="auth-switch">
+          Already have an account? <a href="#" id="show-login">Login here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN APP SCREEN ── -->
+  <div id="screen-app" class="screen">
+    <!-- Main Header -->
+    <header class="app-header glass">
+      <div class="header-logo">
+        <img src="assets/logo.jpg" alt="Nexora" class="header-logo-img">
+        <span class="header-logo-name">NEXORA</span>
+      </div>
+      <div class="header-right">
+        <div class="referral-strip">
+          <span class="ref-label">My Code</span>
+          <span id="header-ref-code" class="ref-code">NEX-XXXX</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Content Wrapper -->
+    <main class="tab-wrapper">
+
+      <!-- ── TAB: HOME ── -->
+      <section id="tab-home" class="tab-pane">
+        <div class="home-split">
+          <div class="flex flex-col gap-md">
+            
+            <!-- Hero Dashboard Banner -->
+            <div class="home-hero">
+              <div class="home-hero-overlay"></div>
+              <div class="home-hero-particles">
+                <div class="particle" style="top: 20%; left: 10%; --dur: 4s; --delay: 0s;"></div>
+                <div class="particle" style="top: 50%; left: 80%; --dur: 3.2s; --delay: 0.5s;"></div>
+                <div class="particle" style="top: 75%; left: 40%; --dur: 4.8s; --delay: 1.2s;"></div>
+              </div>
+              <div class="home-hero-text">
+                <h3 class="hero-tagline">ETHIOPIA'S #1 REWARDS PLATFORM</h3>
+                <button id="btn-upgrade-vip" class="hero-sub-btn">⭐ UPGRADE TO VIP</button>
+              </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="balance-card glass">
+              <div class="vip-label">
+                <span class="vip-star">⭐</span>
+                <span id="home-vip-badge">🔰 No VIP</span>
+              </div>
+              <span class="bal-label">Current Balance</span>
+              <div id="home-balance" class="bal-amount etb-shimmer">0.00 ETB</div>
+              <div class="today-row">
+                <span class="today-label">Today's Earnings:</span>
+                <span id="home-today" class="today-amount">+0.00 ETB</span>
+              </div>
+            </div>
+
+<!-- Ad Quick Watch Card -->
+<div class="watch-ad-card glass">
+  <div class="watch-ad-header">
+    <div class="watch-ad-icon">📺</div>
+    <div>
+      <h4 class="heading-sm">SPONSORED VIDEO ADS</h4>
+      <p id="home-ads-count" class="text-xs text-muted">0/3 ads watched today</p>
+    </div>
+  </div>
+  <div id="ad-dots" class="ad-count-badge"></div>
+  <img src="file:///C:/Users/tce58/.gemini/antigravity-ide/brain/6dd2f21f-3118-4954-9d0e-8121bd7c7b00/ad_placeholder_1780570981216.png" alt="Ad Banner" class="ad-banner" style="width:100%; margin-top:8px;" />
+  <button id="btn-home-watch-ad" class="btn btn-purple btn-full">WATCH SPONSORED AD</button>
+</div>
+
+          </div>
+
+          <div class="flex flex-col gap-md">
+            
+            <!-- Quick Withdrawal -->
+            <div class="withdraw-card glass">
+              <h4 class="withdraw-title">Quick Withdrawal</h4>
+              <div class="withdraw-grid">
+                <button class="withdraw-amount-btn" data-amount="300">300 ETB</button>
+                <button class="withdraw-amount-btn" data-amount="600">600 ETB</button>
+                <button class="withdraw-amount-btn" data-amount="4200">4,200 ETB</button>
+                <button class="withdraw-amount-btn" data-amount="9200">9,200 ETB</button>
+                <button class="withdraw-amount-btn" data-amount="15000">15,000 ETB</button>
+                <button class="withdraw-amount-btn" data-amount="30000">30,000 ETB</button>
+              </div>
+            </div>
+
+            <!-- Investment Scroller -->
+            <div class="inv-scroller-wrap">
+              <h4 class="inv-scroller-title">Featured Investment Funds</h4>
+              <div id="inv-scroller" class="inv-scroller">
+                <!-- Injected via JavaScript -->
+              </div>
+              <button id="btn-open-invest-home" class="invest-float-btn w-full">📈 ACCESS HIGH-YIELD FUNDS</button>
+            </div>
+
+            <!-- Weekly Stats -->
+            <div class="stats-mini glass">
+              <h4 class="heading-sm" style="margin-bottom:8px">Earnings Weekly Overview</h4>
+              <canvas id="home-stats-canvas" width="300" height="90" style="width:100%; height:90px;"></canvas>
+              <div id="stats-labels" class="flex flex-col gap-sm" style="margin-top: 10px;">
+                <!-- Fallback/List structure via JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: WORK / TASKS ── -->
+      <section id="tab-tasks" class="tab-pane">
+        
+        <!-- Weekend Lock -->
+        <div id="weekend-lock" class="weekend-lock-card glass hidden">
+          <div class="lock-emoji">🔒</div>
+          <h3 class="lock-title">WEEKEND BREAK</h3>
+          <p class="lock-msg">Sponsored tasks are closed on weekends (Saturday & Sunday). Withdrawals & customer support remain open.</p>
+          <p class="text-xs text-muted" style="margin-top: 10px;">Today is <span id="weekend-day" class="font-bold"></span></p>
+        </div>
+
+        <!-- Task List Pane -->
+        <div id="task-list" class="tasks-split">
+          <div class="flex flex-col gap-md">
+            
+            <div class="tasks-hero">
+              <div class="tasks-hero-deco"></div>
+              <div class="relative z-10">
+                <h3 class="heading-xl">DAILY WORKSTATION</h3>
+                <p class="text-sm text-muted">Complete tasks, view sponsorships, and claim rewards</p>
+              </div>
+            </div>
+
+            <!-- Task: Sponsored Video -->
+            <div class="task-card glass">
+              <div class="task-card-header">
+                <div class="task-card-icon">📺</div>
+                <div class="task-card-info">
+                  <h4 class="task-card-name">VIDEO SPONSORSHIP</h4>
+                  <p id="task-ad-reward" class="task-card-reward">+0.00 ETB per ad</p>
+                </div>
+              </div>
+              <div class="task-data-row">
+                <div class="task-data-item">
+                  <span class="task-data-label">Daily Limit</span>
+                  <span id="task-ad-max" class="task-data-val">3</span>
+                </div>
+                <div class="task-data-item">
+                  <span class="task-data-label">Watched Today</span>
+                  <span id="task-ad-watched" class="task-data-val">0</span>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div id="task-ad-fill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-xs text-muted">
+                <span>Completion Status</span>
+                <span id="task-ad-pct">0%</span>
+              </div>
+              <button id="btn-task-watch-ad" class="btn btn-primary btn-full">WATCH SPONSORED VIDEO</button>
+            </div>
+
+          </div>
+
+          <div class="flex flex-col gap-md">
+
+            <!-- Task: Survey -->
+            <div class="task-card glass">
+              <div class="task-card-header">
+                <div class="task-card-icon">📋</div>
+                <div class="task-card-info">
+                  <h4 class="task-card-name">MARKET DATA SURVEY</h4>
+                  <p class="task-card-reward">+15.00 ETB</p>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div id="task-survey-fill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-xs text-muted">
+                <span>Survey Status</span>
+                <span id="task-survey-pct">0%</span>
+              </div>
+              <button id="btn-task-survey" class="btn btn-purple btn-full">COMPLETE SURVEY</button>
+            </div>
+
+            <!-- Task: Referrals -->
+            <div class="task-card glass">
+              <div class="task-card-header">
+                <div class="task-card-icon">🔗</div>
+                <div class="task-card-info">
+                  <h4 class="task-card-name">PARTNER SYSTEM REWARDS</h4>
+                  <p class="task-card-reward">Up to +5,000 ETB per referral</p>
+                </div>
+              </div>
+              <div class="task-data-row">
+                <div class="task-data-item">
+                  <span class="task-data-label">Successfully Invited</span>
+                  <span id="task-ref-count" class="task-data-val">0</span>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div id="task-ref-fill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="flex justify-between text-xs text-muted">
+                <span>Milestone Goal (10 invites)</span>
+                <span id="task-ref-pct">0%</span>
+              </div>
+              <button id="btn-task-refer" class="btn btn-secondary btn-full">SHARE REFERRAL MSG</button>
+            </div>
+
+            <!-- Guidelines -->
+            <div class="glass" style="padding: 20px;">
+              <h4 class="heading-sm" style="margin-bottom: 8px;">WORK COMPLIANCE RULES</h4>
+              <ul class="text-xs text-muted" style="list-style-type: none; display: flex; flex-direction: column; gap: 8px;">
+                <li>💡 Sponsored task payouts are funded directly by corporate marketing contracts.</li>
+                <li>⚠️ Daily video allowances reset at 00:00 AM East African Time (EAT).</li>
+                <li>🔗 Referred accounts must watch at least 1 ad to release registration bonuses.</li>
+              </ul>
+              <button id="btn-invest-tasks" class="btn btn-gold btn-full" style="margin-top: 16px;">📊 INVEST EXTRA CAPITALS</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: PROMOTIONS / REWARDS ── -->
+      <section id="tab-promotions" class="tab-pane">
+        <div class="promo-header">
+          <h2 class="heading-xl gradient-text">NEXORA REWARD CENTRE</h2>
+          <p class="text-xs text-muted" style="margin-top:4px;">You have invited <span id="promo-invite-count" class="font-bold text-cyan">0</span> active partners</p>
+        </div>
+
+        <div class="promo-grid">
+          
+          <!-- Lucky Wheel -->
+          <div class="game-card glass">
+            <div class="game-card-header">
+              <div class="game-icon">🎡</div>
+              <div>
+                <h4 class="game-name">LUCKY SPIN WHEEL</h4>
+                <p class="game-spins"><span id="wheel-spins">0</span> spins remaining</p>
+              </div>
+            </div>
+            <p class="game-desc">Test your luck! Win up to 10,999 ETB instant credits. Unlock 1 free spin for every partner you refer.</p>
+            <div class="wheel-wrap">
+              <div class="wheel-outer">
+                <span class="wheel-pointer">▼</span>
+                <canvas id="lucky-wheel" width="230" height="230"></canvas>
+              </div>
+              <button id="btn-spin-wheel" class="btn btn-primary btn-full">SPIN NOW</button>
+              <div id="wheel-result" class="neon-cyan" style="display:none; font-family:var(--font-h); font-size:20px; font-weight:900; text-align:center;"></div>
+            </div>
+          </div>
+
+          <!-- Blackjack Draw -->
+          <div class="game-card glass-purple">
+            <div class="game-card-header">
+              <div class="game-icon">🃏</div>
+              <div>
+                <h4 class="game-name">BLACKJACK PAIR DRAW</h4>
+                <p class="game-spins"><span id="bj-draws">0</span> draws remaining</p>
+              </div>
+            </div>
+            <p class="game-desc">Draw cards from a randomized 52-card deck. If you pull matching card ranks, you win up to 360 ETB. Unlock 2 draws per referral.</p>
+            <div class="flex flex-col gap-md" style="margin: 10px 0;">
+              <div class="card-deal-area">
+                <div id="bj-card-1" class="play-card back">?</div>
+                <div id="bj-card-2" class="play-card back">?</div>
+              </div>
+              <button id="btn-draw-cards" class="btn btn-purple btn-full">DRAW TWO CARDS</button>
+            </div>
+          </div>
+
+          <!-- Baccarat -->
+          <div class="game-card glass">
+            <div class="game-card-header">
+              <div class="game-icon">🎰</div>
+              <div>
+                <h4 class="game-name">VIP BACCARAT TABLE</h4>
+                <p class="text-xs text-success">Requires 1 referred partner</p>
+              </div>
+            </div>
+            <p class="game-desc">Bet on Player or Banker (payout 1.95x). If cards tie, your bet is fully refunded. Playable with your main balance.</p>
+            <div class="flex flex-col gap-md">
+              <div class="baccarat-table glass" style="padding: 10px; border-color: rgba(255,255,255,0.05);">
+                <div class="baccarat-side">
+                  <span class="baccarat-side-label">PLAYER</span>
+                  <div id="baccarat-player-cards" class="baccarat-cards">
+                    <div class="play-card back">?</div>
+                    <div class="play-card back">?</div>
+                  </div>
+                  <span id="baccarat-player-score" class="baccarat-score">0</span>
+                </div>
+                
+                <span class="vs-divider">VS</span>
+
+                <div class="baccarat-side">
+                  <span class="baccarat-side-label">BANKER</span>
+                  <div id="baccarat-banker-cards" class="baccarat-cards">
+                    <div class="play-card back">?</div>
+                    <div class="play-card back">?</div>
+                  </div>
+                  <span id="baccarat-banker-score" class="baccarat-score">0</span>
+                </div>
+              </div>
+
+              <div class="baccarat-bet-row justify-between">
+                <span class="text-xs text-muted">Bet Size (ETB):</span>
+                <input type="number" id="baccarat-bet" class="form-input" value="50" min="50" style="padding: 6px 12px; width: 100px;">
+              </div>
+              
+              <button id="btn-baccarat-deal" class="btn btn-secondary btn-full">DEAL BACCARAT HAND</button>
+            </div>
+          </div>
+
+          <!-- Minesweeper -->
+          <div class="game-card glass">
+            <div class="game-card-header">
+              <div class="game-icon">💣</div>
+              <div>
+                <h4 class="game-name">MINESWEEPER grid</h4>
+                <p class="text-xs text-success">Requires 1 referred partner</p>
+              </div>
+            </div>
+            <p class="game-desc">A 3x3 board containing 2 hidden mines. Earn +20 ETB for every safe cell revealed. Cash out before hitting a mine!</p>
+            <div class="flex flex-col gap-md">
+              <div id="mine-grid" class="mine-grid">
+                <!-- Generated by JS -->
+              </div>
+              <p id="mine-status" class="text-xs text-center text-muted">Find the safe cells! Avoid mines 💣</p>
+              <button id="btn-new-mine-game" class="btn btn-secondary btn-full">RESET MINESWEED BOARD</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── TAB: DEPOSIT / RECHARGE ── -->
+      <section id="tab-deposit" class="tab-pane">
+        <div class="deposit-split">
+          
+          <div class="deposit-left">
+            <!-- Available balance -->
+            <div class="avail-balance-card glass">
+              <span class="avail-label">Main Wallet Balance</span>
+              <div id="deposit-balance" class="avail-amount etb-shimmer">0.00 ETB</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mini-stats-grid">
+              <div class="mini-stat-card glass">
+                <span class="mini-stat-title">DEPOSIT CLEARANCE RATE</span>
+                <div class="tx-status" style="margin-top: 4px; font-weight: 700;">99.2% SECURED</div>
+                <canvas id="success-chart" width="120" height="60" style="width:100%; height:60px; margin-top:5px;"></canvas>
+              </div>
+              <div class="mini-stat-card glass-purple">
+                <span class="mini-stat-title">PENDING REQUESTS</span>
+                <div style="font-weight: 700; margin-top: 4px;"><span id="pending-count" class="neon-purple" style="font-size:16px;">0</span> active claims</div>
+                <canvas id="deposit-chart" width="120" height="60" style="width:100%; height:60px; margin-top:5px;"></canvas>
+              </div>
+            </div>
+
+            <!-- Recent transactions -->
+            <div class="glass" style="display: flex; flex-direction: column;">
+              <h4 class="heading-sm" style="padding: 16px 16px 0;">RECENT DEPOSIT & WITHDRAWAL LOGS</h4>
+              <div id="recent-tx-list" class="tx-list" style="padding: 16px;">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <button id="btn-deposit-withdraw" class="btn btn-danger btn-full">REQUEST CASH OUT BATCH</button>
+          </div>
+
+          <div class="deposit-right">
+            <!-- Recharge selection -->
+            <div class="glass" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+              <h4 class="heading-sm">SELECT BANK FOR DEPOSIT</h4>
+              <div id="payment-methods-list" class="payment-methods-list">
+                <!-- Loaded via JS -->
+              </div>
+            </div>
+
+            <!-- Detail card -->
+            <div class="payment-detail-card glass">
+              <div class="pd-header">
+                <span id="pd-bank-icon" class="pd-bank-icon">🏛️</span>
+                <span id="pd-bank-name" class="pd-bank-name">Commercial Bank of Ethiopia</span>
+              </div>
+              
+              <div class="divider" style="margin: 8px 0;"></div>
+
+              <p class="text-xs text-muted">Copy the account number below, initiate a transfer inside your bank app, upload proof of payment, and select the amount to submit.</p>
+              
+              <div class="account-num-row">
+                <span id="pd-account-num" class="account-num">1000 2345 6789</span>
+                <button id="btn-copy-account" class="copy-btn">COPY NUM</button>
+              </div>
+
+              <div class="payment-verify-row">
+                <div class="verify-card glass" style="border-color: rgba(255,255,255,0.06);">
+                  <span class="verify-title">UPLOAD SCREENSHOT</span>
+                  <div id="upload-screenshot-trigger" class="upload-area">
+                    <span class="upload-icon">📸</span>
+                    <span class="upload-text">Select receipt image</span>
+                    <input type="file" id="screenshot-file" class="hidden" accept="image/*">
+                  </div>
+                </div>
+                
+                <div class="verify-card glass" style="border-color: rgba(255,255,255,0.06);">
+                  <span class="verify-title">SCAN QUICK QR</span>
+                  <div class="qr-box">
+                    <canvas id="qr-canvas" width="100" height="100"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="deposit-amount">Deposit Amount (ETB)</label>
+                <input type="number" id="deposit-amount" class="form-input" placeholder="Min 100 ETB" min="100" value="1000">
+              </div>
+
+              <button id="btn-confirm-deposit" class="btn btn-primary btn-full">SUBMIT PROOF FOR VERIFICATION</button>
+            </div>
+
+            <!-- Support -->
+            <div class="support-card glass-purple">
+              <span class="support-title">SUPPORT CENTER</span>
+              <p class="text-xs text-muted text-center">Encountered payment verification delays? Message our Telegram bot for manual escrow release.</p>
+              <div class="support-btns">
+                <button id="btn-support-chat" class="btn btn-sm btn-purple">✈️ OPEN SUPPORT TELEGRAM</button>
+                <button id="btn-payment-issues" class="btn btn-sm btn-secondary">⚠️ REPORT TRANSFER ISSUE</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── TAB: ACCOUNT / PROFILE ── -->
+      <section id="tab-account" class="tab-pane">
+        <div class="account-split">
+          
+          <div class="account-left">
+            
+            <!-- Profile Card -->
+            <div class="profile-card glass">
+              <div class="avatar-wrap">
+                <div class="avatar-circle">👤</div>
+                <div id="acc-level-num" class="level-badge-circle">—</div>
+              </div>
+              <h3 id="acc-username" class="acc-username">USER</h3>
+              <div id="acc-vip-chip" class="acc-vip-chip">🔰 No VIP — Upgrade</div>
+            </div>
+
+            <!-- Balance Summary -->
+            <div class="earnings-card glass">
+              <span class="earnings-title">FINANCIAL PERFORMANCE</span>
+              <div class="earnings-row">
+                <div class="earnings-col">
+                  <span class="earn-label">TOTAL EARNED</span>
+                  <span id="acc-total-earned" class="earn-val">0.00 ETB</span>
+                </div>
+                <div class="earnings-col">
+                  <span class="earn-label">7-DAY DAILY AVG</span>
+                  <span id="acc-daily-avg" class="earn-val">0.00 ETB</span>
+                </div>
+              </div>
+              
+              <div class="divider" style="margin: 8px 0;"></div>
+
+              <div class="redeem-card-inner">
+                <span class="redeem-label">Redeemable Cash Balance</span>
+                <span id="acc-redeemable" class="redeem-val">0.00 ETB</span>
+              </div>
+            </div>
+
+            <!-- Wallet Options -->
+            <div class="wallet-card glass">
+              <span class="wallet-title">WALLET STATUS</span>
+              <span class="wallet-bal-label">ACCUMULATED WALLET</span>
+              <div id="acc-wallet-balance" class="wallet-bal-amount etb-shimmer">0.00 ETB</div>
+              <button id="btn-acc-withdraw" class="btn btn-primary btn-full">WITHDRAW CASH NOW</button>
+            </div>
+
+          </div>
+
+          <div class="account-right">
+            
+            <!-- Progress Tracker -->
+            <div class="task-stats-card glass">
+              <h4 class="task-stats-title">DAILY TASK PROGRESS TRACKER</h4>
+              <div class="task-stats-row">
+                <div class="stat-box">
+                  <span class="stat-box-icon">✅</span>
+                  <span class="stat-box-label">Completed</span>
+                  <span id="acc-tasks-completed" class="stat-box-val">0</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-box-icon">⏳</span>
+                  <span class="stat-box-label">Available Work</span>
+                  <span id="acc-availability" class="stat-box-val">3</span>
+                </div>
+                
+                <div class="circle-prog-wrap">
+                  <svg id="circle-prog-svg" class="circle-prog-svg" width="76" height="76">
+                    <defs>
+                      <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--cyan)"></stop>
+                        <stop offset="100%" stop-color="var(--purple)"></stop>
+                      </linearGradient>
+                    </defs>
+                    <circle class="circle-prog-track" cx="38" cy="38" r="30" stroke-width="5"></circle>
+                    <circle id="circle-prog-fill" class="circle-prog-fill" cx="38" cy="38" r="30" stroke-width="5" stroke-dasharray="188.4" stroke-dashoffset="188.4"></circle>
+                  </svg>
+                  <span id="circle-prog-text" class="circle-prog-text">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="glass" style="padding: 20px;">
+              <h4 class="heading-sm" style="margin-bottom: 12px;">ACCOUNT IDENTITY DATA</h4>
+              <div class="flex flex-col gap-sm">
+                <div class="flex justify-between items-center" style="border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 8px;">
+                  <span class="text-xs text-muted">REGISTERED PHONE</span>
+                  <span id="acc-phone" class="text-sm font-semibold text-cyan">N/A</span>
+                </div>
+                <div class="flex justify-between items-center" style="border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 8px;">
+                  <span class="text-xs text-muted">WITHDRAWAL BANK GATEWAY</span>
+                  <span id="acc-bank" class="text-sm font-semibold">N/A</span>
+                </div>
+                <div class="flex justify-between items-center" style="border-bottom: 1px solid rgba(255,255,255,0.04); padding-bottom: 8px;">
+                  <span class="text-xs text-muted">INVITED USERS COUNT</span>
+                  <span id="acc-invites" class="text-sm font-semibold text-success">0</span>
+                </div>
+                <div class="flex justify-between items-center" style="padding-top: 4px;">
+                  <div class="flex flex-col">
+                    <span class="text-xs text-muted">MY BRAND REFERRAL CODE</span>
+                    <span id="acc-ref-code" class="text-sm font-bold text-cyan" style="font-family: var(--font-h); margin-top: 2px;">NIX-XXXX</span>
+                  </div>
+                  <button id="btn-copy-ref-acc" class="copy-btn">COPY CODE</button>
+                </div>
+              </div>
+              <button id="btn-share-ref" class="btn btn-secondary btn-full" style="margin-top: 16px;">🔗 SHARE PARTNER ENROLLMENT LINK</button>
+            </div>
+
+            <!-- Membership -->
+            <div class="membership-card glass-gold">
+              <h4 class="heading-sm">NEXORA PARTNERSHIP SYSTEM</h4>
+              <div class="membership-inner">
+                <div id="member-rank-coin" class="rank-coin">N</div>
+                <div class="membership-info">
+                  <span id="member-partner" class="prosperity-text font-bold">STANDARD MEMBER</span>
+                  <p class="text-xs" style="color:var(--text-2)">Partner Rank: <strong id="member-rank">ENTRY LEVEL</strong></p>
+                  <div class="progress-track" style="background: rgba(0,0,0,0.2);">
+                    <div id="member-progress" class="progress-fill" style="width: 0%; background: var(--grad-gold);"></div>
+                  </div>
+                  <div class="rank-labels">
+                    <span>Bronze</span>
+                    <span>Silver</span>
+                    <span>Gold</span>
+                    <span>Diamond</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="security-settings-card glass">
+              <h4 class="heading-sm">PREFERENCES & LOGISTICS</h4>
+              <div class="security-row justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="security-icons-sm">🔒</span>
+                  <span class="security-label">Enable biometric dashboard lock</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="biometrics-toggle">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- System notifications -->
+            <div class="notif-card glass">
+              <div class="notif-header justify-between">
+                <h4 class="heading-sm">SYSTEM BULLETINS & ANNOUNCEMENTS</h4>
+                <span class="notif-badge-pill">3 ACTIVE</span>
+              </div>
+              <div id="notifications-list">
+                <!-- Generated by JS -->
+              </div>
+            </div>
+
+            <button id="btn-logout" class="btn btn-secondary btn-full" style="border-color:var(--danger); color:var(--danger); margin-top: 10px;">LOGOUT SECURE SESSION</button>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>Work</span>
+      </button>
+      <button class="nav-item" data-tab="promotions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2v20"></path>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <span>Rewards</span>
+      </button>
+      <button class="nav-item" data-tab="deposit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+          <line x1="2" x2="22" y1="10" y2="10"></line>
+        </svg>
+        <span>Recharge</span>
+      </button>
+      <button class="nav-item" data-tab="account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ── MODAL: TELEGRAM APPROVAL ── -->
+  <div id="modal-telegram" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="tg-modal-inner">
+        <span class="tg-icon">✈️</span>
+        <h3 class="tg-title">TELEGRAM AUTHENTICATION REQUIRED</h3>
+        <p class="tg-msg">To secure transactions and verify local billing methods, please ping our automated Telegram Channel Bot with the reference: <span id="tg-deposit-amount" class="font-bold text-cyan"></span></p>
+        <a href="https://t.me/NexoraSupportBot" target="_blank" class="tg-bot-link">MESSAGE TELEGRAM BOT</a>
+        <p class="tg-note">Escrow claims and registrations are verified instantly after messaging the bot.</p>
+        <button id="btn-tg-done" class="btn btn-primary btn-full">I HAVE COMPLETED BOT VERIFICATION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: VIP TABLE ── -->
+  <div id="modal-vip" class="modal-overlay hidden">
+    <div class="modal-box vip-modal-box">
+      <button class="modal-close-btn" id="btn-close-vip-modal">×</button>
+      <h3 class="heading-xl text-center" style="color:var(--gold); margin-bottom:10px;">🌟 NEXORA PARTNER VIP TIERS 🌟</h3>
+      <p class="text-xs text-muted text-center" style="margin-bottom:15px;">Upgrade your level using your balance to unlock sponsored video allowances and premium earnings.</p>
+      <div style="overflow-x:auto;">
+        <table class="vip-table">
+          <thead>
+            <tr>
+              <th>VIP Level</th>
+              <th>Recharge Price</th>
+              <th>Daily Reward</th>
+              <th>Annual Earning</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vip-table-body">
+            <!-- Loaded via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: INVESTMENT LIST ── -->
+  <div id="modal-invest" class="modal-overlay hidden">
+    <div class="modal-box inv-modal-box">
+      <button class="modal-close-btn" id="btn-close-invest-modal">×</button>
+      <h3 class="heading-xl text-center gradient-text" style="margin-bottom:10px;">📈 NEXORA FIXED-ROI BUSINESS FUNDS</h3>
+      <p class="text-xs text-muted text-center" style="margin-bottom:15px;">Invest your idle ETB balance in structured local commerce. Principal + Interest returns automatically on maturity.</p>
+      <div id="investment-list" class="inv-list">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL: WITHDRAWAL CONFIRMATION ── -->
+  <div id="modal-withdraw" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-withdraw">×</button>
+      <h3 class="heading-xl text-center text-danger" style="margin-bottom:15px;">💸 WITHDRAWAL CLEARING PANEL</h3>
+      
+      <div class="withdraw-modal-amount">
+        <span class="text-xs text-muted" style="display:block; margin-bottom:4px;">TRANSFERRING AMOUNT</span>
+        <span id="withdraw-amount-display">0.00 ETB</span>
+      </div>
+
+      <div class="form-group" style="margin:16px 0;">
+        <label class="form-label" for="withdraw-method">PAYOUT BANK GATEWAY</label>
+        <select id="withdraw-method" class="form-select">
+          <option value="cbe">Commercial Bank of Ethiopia (CBE)</option>
+          <option value="abyssinia">Bank of Abyssinia</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label" for="payout-day">CLEARANCE WINDOW DAY</label>
+        <select id="payout-day" class="form-select">
+          <option value="monday">Monday Clearing Batch</option>
+          <option value="wednesday">Wednesday Clearing Batch</option>
+          <option value="friday">Friday Clearing Batch</option>
+        </select>
+      </div>
+
+      <div class="withdraw-info-list" style="margin-bottom: 20px;">
+        <div class="withdraw-info-row">
+          <span class="withdraw-info-icon">⚡</span>
+          <span>Transfers are processed within 12 hours of the selected clearing batch.</span>
+        </div>
+        <div class="withdraw-info-row">
+          <span class="withdraw-info-icon">🔒</span>
+          <span>Secured under CBE Local Billing escrow protocols.</span>
+        </div>
+      </div>
+
+      <button id="btn-confirm-withdraw" class="btn btn-primary btn-full">CONFIRM PAYOUT TRANSFER</button>
+    </div>
+  </div>
+
+  <!-- ── MODAL: MARKET SURVEY ── -->
+  <div id="modal-survey" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="btn-close-survey">×</button>
+      <h3 class="heading-xl text-center" style="margin-bottom:10px;">📋 CORPORATE MARKET SURVEY</h3>
+      <p class="text-xs text-muted text-center" style="margin-bottom:20px;">Fill out this short consumer feedback form to claim sponsor rewards (+15.00 ETB).</p>
+      
+      <div id="survey-questions" class="survey-q">
+        <!-- Loaded via JS -->
+      </div>
+
+      <button id="btn-submit-survey" class="btn btn-primary btn-full" style="margin-top:16px;">SUBMIT SURVEY ANSWERS</button>
+    </div>
+  </div>
+
+  <!-- ── MODAL: AD COUNTDOWN ── -->
+  <div id="modal-ad" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="ad-modal-inner">
+        <span class="ad-label">SPONSORED CAMPAIGN ADVERT</span>
+        
+        <div class="ad-ring-wrap">
+          <svg class="ad-ring-svg" width="110" height="110">
+            <circle class="ad-ring-track" cx="55" cy="55" r="45" stroke-width="6"></circle>
+            <circle id="ad-ring-fill" class="ad-ring-fill" cx="55" cy="55" r="45" stroke-width="6"></circle>
+          </svg>
+          <span id="ad-countdown" class="ad-countdown">15</span>
+        </div>
+
+        <div class="ad-reward-preview">
+          Estimated Reward: <span id="ad-modal-reward" class="text-success font-bold">0.00 ETB</span>
+        </div>
+        <p class="text-xs text-muted">Keep this window open. Rewards will credit automatically upon completion of the 15-second sponsor display.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load JS files in dependency order -->
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/deposit.js"></script>
+  <script src="js/investments.js"></script>
+  <script src="js/promotions.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
